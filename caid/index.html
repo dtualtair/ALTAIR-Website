@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational AI API Documentation</title>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary-color: #06b6d4;
+            --text-color: #1e293b;
+            --text-light: #64748b;
+            --bg-color: #ffffff;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+            --code-bg: #f1f5f9;
+            --border-color: #e2e8f0;
+            --sidebar-width: 280px;
+            --header-height: 60px;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-height);
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+            z-index: 20;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .header-right {
+            margin-left: auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .header-button {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .primary-button {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .secondary-button {
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: var(--header-height);
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background-color: var(--bg-color);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            z-index: 10;
+            padding: 1.5rem 0;
+        }
+
+        .sidebar-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-section-title {
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar-links {
+            list-style: none;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 0.5rem 1.5rem;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar-link:hover {
+            background-color: var(--bg-light);
+        }
+
+        .sidebar-link.active {
+            background-color: #eff6ff;
+            color: var(--primary-color);
+            font-weight: 500;
+            border-right: 2px solid var(--primary-color);
+        }
+
+        main {
+            margin-left: var(--sidebar-width);
+            margin-top: var(--header-height);
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .content h1 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--bg-dark);
+        }
+
+        .content h2 {
+            font-size: 1.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .content h3 {
+            font-size: 1.25rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .content p {
+            margin-bottom: 1rem;
+        }
+
+        .content code {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+        }
+
+        .content pre {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            background-color: var(--code-bg);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .content pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+
+        .content ul, .content ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .content th {
+            background-color: var(--bg-light);
+            font-weight: 600;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .content td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .content blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+            color: var(--text-light);
+        }
+
+        .content .endpoint {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+        }
+
+        .content .endpoint-method {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background-color: #22c55e;
+            color: white;
+            font-weight: 600;
+            border-radius: 0.25rem;
+            margin-right: 0.5rem;
+        }
+
+        .content .endpoint-url {
+            font-family: var(--font-mono);
+            font-weight: 500;
+        }
+
+        .info-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+        }
+
+        .warning-box {
+            background-color: #fff7ed;
+            border-left: 4px solid #f97316;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.25rem;
+        }
+
+        .version-tag {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            main {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+                z-index: 30; /* Ensure sidebar appears above content */
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            main {
+                margin-left: 0;
+                padding: 1.5rem;
+            }
+
+            .mobile-menu-button {
+                display: block;
+                cursor: pointer;
+            }
+            
+            /* Overlay when sidebar is active */
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 25;
+            }
+            
+            .sidebar-overlay.active {
+                display: block;
+            }
+        }
+
+        /* Mobile menu button */
+        .mobile-menu-button {
+            display: none;
+            background: none;
+            border: none;
+            margin-right: 1rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            padding: 8px;
+            color: var(--text-color);
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+
+        .mobile-menu-button:hover {
+            background-color: var(--bg-light);
+        }
+
+        .mobile-menu-button svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-button {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            /* Hide API reference button on very small screens */
+            @media (max-width: 480px) {
+                .header-button.secondary-button {
+                    display: none;
+                }
+            }
+        }
+
+        /* Additional code formatting */
+        .json-key {
+            color: #e53e3e;
+        }
+
+        .json-string {
+            color: #38a169;
+        }
+
+        .json-number {
+            color: #3182ce;
+        }
+
+        .json-boolean {
+            color: #805ad5;
+        }
+
+        .comment {
+            color: #6b7280;
+            font-style: italic;
+        }
+        /*
+                        _______
+                       /       \
+                      .==.    .==.
+                     ((  ))==((  ))
+                    / "=="    "=="\
+                   /____|| || ||___\
+       ________     ____    ________  ___    ___
+       |  ___  \   /    \   |  ___  \ |  |  /  /
+       |  |  \  \ /  /\  \  |  |  \  \|  |_/  /
+       |  |   )  /  /__\  \ |  |__/  /|  ___  \
+       |  |__/  /  ______  \|  ____  \|  |  \  \
+_______|_______/__/ ____ \__\__|___\__\__|___\__\____
+|  ___  \ |  ____/ /    \   |  ___  \ |  ____|  ___  \
+|  |  \  \|  |___ /  /\  \  |  |  \  \|  |___|  |  \  \
+|  |__/  /|  ____/  /__\  \ |  |   )  |  ____|  |__/  /
+|  ____  \|  |__/  ______  \|  |__/  /|  |___|  ____  \
+|__|   \__\____/__/      \__\_______/ |______|__|   \__\
+                https://darkreader.org
+*/
+
+/*! Dark reader generated CSS | Licensed under MIT https://github.com/darkreader/darkreader/blob/main/LICENSE */
+
+/* User-Agent Style */
+@layer {
+html {
+    background-color: var(--darkreader-background-ffffff, #060513) !important;
+}
+html {
+    color-scheme: dark !important;
+}
+iframe {
+    color-scheme: dark !important;
+}
+html, body {
+    background-color: var(--darkreader-background-ffffff, #060513);
+}
+html, body {
+    border-color: var(--darkreader-border-4c4c4c, #736b5e);
+    color: var(--darkreader-text-000000, #e8e6e3);
+}
+a {
+    color: var(--darkreader-text-0040ff, #3391ff);
+}
+table {
+    border-color: var(--darkreader-border-808080, #2d258d);
+}
+mark {
+    color: var(--darkreader-text-000000, #e8e6e3);
+}
+::placeholder {
+    color: var(--darkreader-text-a9a9a9, #b2aba1);
+}
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    background-color: var(--darkreader-background-faffbd, #323500) !important;
+    color: var(--darkreader-text-000000, #e8e6e3) !important;
+}
+* {
+    scrollbar-color: var(--darkreader-background-b0b0b0, #221c6b) var(--darkreader-background-f1f1f1, #0b0923);
+}
+::selection {
+    background-color: var(--darkreader-background-0060d4, #004daa) !important;
+    color: var(--darkreader-text-ffffff, #e8e6e3) !important;
+}
+::-moz-selection {
+    background-color: var(--darkreader-background-0060d4, #004daa) !important;
+    color: var(--darkreader-text-ffffff, #e8e6e3) !important;
+}
+}
+
+/* Invert Style */
+.jfk-bubble.gtx-bubble, .captcheck_answer_label > input + img, span#closed_text > img[src^="https://www.gstatic.com/images/branding/googlelogo"], span[data-href^="https://www.hcaptcha.com/"] > #icon, img.Wirisformula, a[data-testid="headerMediumLogo"]>svg, .d2l-navigation-link-image-container, .d2l-iframe-loading-container {
+    filter: invert(100%) hue-rotate(180deg) contrast(90%) !important;
+}
+
+/* Variables Style */
+:root {
+   --darkreader-neutral-background: var(--darkreader-background-ffffff, #060513);
+   --darkreader-neutral-text: var(--darkreader-text-000000, #e8e6e3);
+   --darkreader-selection-background: var(--darkreader-background-0060d4, #004daa);
+   --darkreader-selection-text: var(--darkreader-text-ffffff, #e8e6e3);
+}
+
+/* Modified CSS */
+:root {
+    --darkreader-bg--bg-color: var(--darkreader-background-ffffff, #060513);
+    --darkreader-bg--bg-light: var(--darkreader-background-f8fafc, #080619);
+    --darkreader-bg--code-bg: var(--darkreader-background-f1f5f9, #0a081e);
+    --darkreader-bg--primary-color: var(--darkreader-background-4f46e5, #1d1598);
+    --darkreader-border--border-color: var(--darkreader-border-e2e8f0, #27374c);
+    --darkreader-border--primary-color: var(--darkreader-border-4f46e5, #1b1491);
+    --darkreader-text--bg-dark: var(--darkreader-text-0f172a, #d6d2cd);
+    --darkreader-text--primary-color: var(--darkreader-text-4f46e5, #5184e7);
+    --darkreader-text--text-color: var(--darkreader-text-1e293b, #ccc7c1);
+    --darkreader-text--text-light: var(--darkreader-text-64748b, #9d9487);
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --header-height: 60px;
+    --primary-dark: #3730a3;
+    --secondary-color: #06b6d4;
+    --sidebar-width: 280px;
+}
+body {
+    background-color: var(--darkreader-bg--bg-light, var(--darkreader-background-ffffff, #060513));
+    color: var(--darkreader-text--text-color, var(--darkreader-text-000000, #e8e6e3));
+}
+header {
+    background-color: var(--darkreader-bg--bg-color, var(--darkreader-background-ffffff, #060513));
+    border-bottom: 1px solid var(--darkreader-border--border-color);
+    box-shadow: var(--darkreader-background-0000001a, rgba(0, 0, 0, 0.1)) 0px 1px 3px 0px;
+}
+.logo {
+    color: var(--darkreader-text--primary-color, var(--darkreader-text-000000, #e8e6e3));
+}
+.header-button {
+    text-decoration-color: initial;
+}
+.primary-button {
+    background-color: var(--darkreader-bg--primary-color, var(--darkreader-background-ffffff, #060513));
+    color: var(--darkreader-text-ffffff, #e8e6e3);
+}
+.secondary-button {
+    border: 1px solid var(--darkreader-border--border-color);
+    color: var(--darkreader-text--text-color, var(--darkreader-text-000000, #e8e6e3));
+}
+.sidebar {
+    background-color: var(--darkreader-bg--bg-color, var(--darkreader-background-ffffff, #060513));
+    border-right: 1px solid var(--darkreader-border--border-color);
+}
+.sidebar-section-title {
+    color: var(--darkreader-text--text-light, var(--darkreader-text-000000, #e8e6e3));
+}
+.sidebar-links {
+    list-style-image: initial;
+}
+.sidebar-link {
+    color: var(--darkreader-text--text-color, var(--darkreader-text-000000, #e8e6e3));
+    text-decoration-color: initial;
+}
+.sidebar-link:hover {
+    background-color: var(--darkreader-bg--bg-light, var(--darkreader-background-ffffff, #060513));
+}
+.sidebar-link.active {
+    background-color: var(--darkreader-background-eff6ff, #09071c);
+    border-right: 2px solid var(--darkreader-border--primary-color);
+    color: var(--darkreader-text--primary-color, var(--darkreader-text-000000, #e8e6e3));
+}
+.content h1 {
+    color: var(--darkreader-text--bg-dark, var(--darkreader-text-000000, #e8e6e3));
+}
+.content h2 {
+    border-bottom: 1px solid var(--darkreader-border--border-color);
+    color: var(--darkreader-text--bg-dark, var(--darkreader-text-000000, #e8e6e3));
+}
+.content code {
+    background-color: var(--darkreader-bg--code-bg, var(--darkreader-background-ffffff, #060513));
+}
+.content pre {
+    background-color: var(--darkreader-bg--code-bg, var(--darkreader-background-ffffff, #060513));
+}
+.content pre code {
+    background-color: transparent;
+}
+.content th {
+    background-color: var(--darkreader-bg--bg-light, var(--darkreader-background-ffffff, #060513));
+    border-bottom: 2px solid var(--darkreader-border--border-color);
+}
+.content td {
+    border-bottom: 1px solid var(--darkreader-border--border-color);
+}
+.content blockquote {
+    border-left: 4px solid var(--darkreader-border--primary-color);
+    color: var(--darkreader-text--text-light, var(--darkreader-text-000000, #e8e6e3));
+}
+.content .endpoint {
+    background-color: var(--darkreader-background-f0fdf4, #042011);
+    border-left-color: var(--darkreader-border-22c55e, #1b9e4c);
+}
+.content .endpoint-method {
+    background-color: var(--darkreader-background-22c55e, #1b9e4b);
+    color: var(--darkreader-text-ffffff, #e8e6e3);
+}
+.info-box {
+    background-color: var(--darkreader-background-eff6ff, #09071c);
+    border-left: 4px solid var(--darkreader-border--primary-color);
+}
+.warning-box {
+    background-color: var(--darkreader-background-fff7ed, #251400);
+    border-left-color: var(--darkreader-border-f97316, #a94804);
+}
+.version-tag {
+    background-color: var(--darkreader-bg--primary-color, var(--darkreader-background-ffffff, #060513));
+    color: var(--darkreader-text-ffffff, #e8e6e3);
+}
+@media (max-width: 768px) {
+    .sidebar {
+        box-shadow: var(--darkreader-background-0000001a, rgba(0, 0, 0, 0.1)) 2px 0px 10px;
+    }
+    .sidebar-overlay {
+        background-color: var(--darkreader-background-00000080, rgba(0, 0, 0, 0.5));
+    }
+}
+.mobile-menu-button {
+    background-color: initial;
+    background-image: none;
+    border-color: initial;
+    border-style: none;
+    border-width: initial;
+    color: var(--darkreader-text--text-color, var(--darkreader-text-000000, #e8e6e3));
+}
+.mobile-menu-button:hover {
+    background-color: var(--darkreader-bg--bg-light, var(--darkreader-background-ffffff, #060513));
+}
+.json-key {
+    color: var(--darkreader-text-e53e3e, #e74b4b);
+}
+.json-string {
+    color: var(--darkreader-text-38a169, #68cb96);
+}
+.json-number {
+    color: var(--darkreader-text-3182ce, #5aa0d8);
+}
+.json-boolean {
+    color: var(--darkreader-text-805ad5, #8763d7);
+}
+.comment {
+    color: var(--darkreader-text-6b7280, #9e9589);
+}
+
+/* Override Style */
+.vimvixen-hint {
+    background-color: var(--darkreader-background-ffd76e, #5f4500) !important;
+    border-color: var(--darkreader-background-c59d00, #9e7e00) !important;
+    color: var(--darkreader-text-302505, #d7d4cf) !important;
+}
+#vimvixen-console-frame {
+    color-scheme: light !important;
+}
+::placeholder {
+    opacity: 0.5 !important;
+}
+#edge-translate-panel-body,
+.MuiTypography-body1,
+.nfe-quote-text {
+    color: var(--darkreader-neutral-text) !important;
+}
+gr-main-header {
+    background-color: var(--darkreader-background-add8e6, #173f4c) !important;
+}
+.tou-z65h9k,
+.tou-mignzq,
+.tou-1b6i2ox,
+.tou-lnqlqk {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.tou-75mvi {
+    background-color: var(--darkreader-background-cfecf5, #0b2c36) !important;
+}
+.tou-ta9e87,
+.tou-1w3fhi0,
+.tou-1b8t2us,
+.tou-py7lfi,
+.tou-1lpmd9d,
+.tou-1frrtv8,
+.tou-17ezmgn {
+    background-color: var(--darkreader-background-f5f5f5, #0a081e) !important;
+}
+.tou-uknfeu {
+    background-color: var(--darkreader-background-faedda, #2f1f06) !important;
+}
+.tou-6i3zyv {
+    background-color: var(--darkreader-background-85c3d8, #215668) !important;
+}
+div.mermaid-viewer-control-panel .btn {
+    background-color: var(--darkreader-neutral-background);
+    fill: var(--darkreader-neutral-text);
+}
+svg g rect.er {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.entityBox {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.attributeBoxOdd {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.er.attributeBoxEven {
+    fill: var(--darkreader-selection-background);
+    fill-opacity: 0.8 !important;
+}
+svg rect.er.relationshipLabelBox {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g g.nodes rect,
+svg g g.nodes polygon {
+    fill: var(--darkreader-neutral-background) !important;
+}
+svg g rect.task {
+    fill: var(--darkreader-selection-background) !important;
+}
+svg line.messageLine0,
+svg line.messageLine1 {
+    stroke: var(--darkreader-neutral-text) !important;
+}
+div.mermaid .actor {
+    fill: var(--darkreader-neutral-background) !important;
+}
+mitid-authenticators-code-app > .code-app-container {
+    background-color: white !important;
+    padding-top: 1rem;
+}
+iframe#unpaywall[src$="unpaywall.html"] {
+    color-scheme: light !important;
+}
+select option {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+body#tumblr {
+    --darkreader-bg--secondary-accent: 31, 32, 34 !important;
+    --darkreader-bg--white: 23, 23, 23 !important;
+    --darkreader-text--black: 228, 224, 218 !important;
+}
+:host {
+    --d2l-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-button-icon-background-color-hover: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-color-ferrite: var(--darkreader-neutral-text) !important;
+    --d2l-color-sylvite: var(--darkreader-bg--d2l-color-sylvite) !important;
+    --d2l-dropdown-background-color: var(--darkreader-neutral-background) !important;
+    --d2l-dropdown-border-color: var(--darkreader-border--d2l-color-mica) !important;
+    --d2l-input-backgroud-color: var(--darkreader-neutral-background) !important;
+    --d2l-menu-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+    --d2l-tooltip-background-color: var(--darkreader-neutral-background) !important;
+    --d2l-tooltip-border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+:host([_floating]) .d2l-floating-buttons-container {
+    background-color: var(--darkreader-neutral-background) !important;
+    border-top-color: var(--darkreader-border--d2l-color-mica) !important;
+    opacity: 0.88 !important;
+}
+d2l-card {
+    background: var(--darkreader-neutral-background) !important;
+    border-color: var(--darkreader-border--d2l-color-gypsum) !important;
+}
+d2l-dropdown-content > div,
+d2l-menu-item {
+    background-color: var(--darkreader-neutral-background) !important;
+    border-radius: 10px !important;
+}
+d2l-empty-state-simple {
+    border-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-button-filter > ul > li > a.vui-button {
+    border-color: var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-label-text:has(.d2l-button-subtle-content):hover,
+.d2l-label-text:has(.d2l-button-subtle-content):focus,
+.d2l-label-text:has(.d2l-button-subtle-content):active {
+    background-color: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-navigation-centerer {
+    color: inherit !important;
+}
+.d2l-tabs-layout {
+    border-color: var(--darkreader-border--d2l-color-gypsum) !important;
+}
+.d2l-input,
+.d2l-calendar-date,
+.d2l-htmleditor-container {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.d2l-collapsible-panel {
+    border: 1px solid var(--darkreader-border--d2l-color-mica) !important;
+    border-radius: 0.4rem !important;
+}
+.d2l-collapsible-panel-divider {
+    border-bottom: 1px solid var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-w2d-flex {
+    border-bottom: 2px solid var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-collapsible-panel scrolled,
+.d2l-collapsible-panel-header,
+.d2l-w2d-collection-fixed {
+    background-color: var(--darkreader-neutral-background) !important;
+}
+.d2l-loading-spinner-bg {
+    fill: var(--darkreader-bg--d2l-color-gypsum) !important;
+}
+.d2l-loading-spinner-bg-stroke {
+    stroke: var(--darkreader-border--d2l-color-mica) !important;
+}
+.d2l-loading-spinner-wrapper svg path,
+.d2l-loading-spinner-wrapper svg circle {
+    fill: var(--darkreader-neutral-background) !important;
+}
+embed[type="application/pdf"][src="about:blank"] { filter: invert(100%) contrast(90%); }
+    </style>
+</head>
+<body>
+    <header>
+        <button class="mobile-menu-button" aria-label="Toggle navigation menu">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+        <div class="logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="8" />
+            </svg>
+            Conversational AI API
+        </div>
+       
+    </header>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay"></div>
+
+    <div class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Getting Started</div>
+            <ul class="sidebar-links">
+                <li><a href="#introduction" class="sidebar-link active">Introduction</a></li>
+                <li><a href="#system-architecture" class="sidebar-link">System Architecture</a></li>
+                <li><a href="#authentication" class="sidebar-link">Authentication</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Core API</div>
+            <ul class="sidebar-links">
+                <li><a href="#core-api-endpoints" class="sidebar-link">Core API Endpoints</a></li>
+                <li><a href="#request-parameters" class="sidebar-link">Request Parameters</a></li>
+                <li><a href="#response-objects" class="sidebar-link">Response Objects</a></li>
+                <li><a href="#streaming-protocol" class="sidebar-link">Streaming Protocol</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Usage & Models</div>
+            <ul class="sidebar-links">
+                <li><a href="#rate-limiting" class="sidebar-link">Rate Limiting and Quotas</a></li>
+                <li><a href="#error-handling" class="sidebar-link">Error Handling</a></li>
+                <li><a href="#supported-models" class="sidebar-link">Supported Models</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Features</div>
+            <ul class="sidebar-links">
+                <li><a href="#function-calling" class="sidebar-link">Function Calling</a></li>
+                <li><a href="#assistants-api" class="sidebar-link">Assistants API</a></li>
+                <li><a href="#vision-capabilities" class="sidebar-link">Vision Capabilities</a></li>
+                <li><a href="#audio-transcription" class="sidebar-link">Audio Transcription & Generation</a></li>
+                <li><a href="#embeddings" class="sidebar-link">Embeddings Generation</a></li>
+                <li><a href="#fine-tuning" class="sidebar-link">Fine-tuning</a></li>
+                <li><a href="#vector-storage" class="sidebar-link">Vector Storage</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Development</div>
+            <ul class="sidebar-links">
+                <li><a href="#client-libraries" class="sidebar-link">Client Libraries</a></li>
+                <li><a href="#advanced-techniques" class="sidebar-link">Advanced Techniques</a></li>
+                <li><a href="#monitoring" class="sidebar-link">Monitoring and Observability</a></li>
+                <li><a href="#security" class="sidebar-link">Security Considerations</a></li>
+                <li><a href="#compliance" class="sidebar-link">Compliance and Data Handling</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Resources</div>
+            <ul class="sidebar-links">
+                <li><a href="#pricing" class="sidebar-link">Pricing Structure</a></li>
+                <li><a href="#best-practices" class="sidebar-link">Best Practices</a></li>
+                <li><a href="#appendices" class="sidebar-link">Appendices</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <div class="content">
+            <h1 id="introduction">Conversational AI API Documentation</h1>
+            
+            <blockquote>
+                Last Updated: March 2025<br>
+                Status: Production-Ready
+            </blockquote>
+            
+            <h2>Introduction</h2>
+            <p>The Conversational AI API provides programmatic access to state-of-the-art language models through a RESTful interface. This documentation details the technical specifications, request/response formats, methods, and architectural considerations for implementing and scaling applications with our API.</p>
+            
+            <p>Our API enables developers to integrate advanced conversational capabilities into applications spanning diverse domains including customer support, content generation, data analysis, and interactive experiences. This documentation assumes familiarity with RESTful APIs, HTTP protocols, and modern web development practices.</p>
+            
+            <h3>Core Capabilities</h3>
+            <p>The Conversational AI API offers the following core capabilities:</p>
+            <ul>
+                <li><strong>Text Generation</strong>: Production of coherent, contextually relevant text in response to prompts</li>
+                <li><strong>Stream Processing</strong>: Real-time text generation with token-by-token delivery</li>
+                <li><strong>Multi-modal Input</strong>: Acceptance of text, images, and structured data as inputs</li>
+                <li><strong>Function Calling</strong>: Specification of function schemas for structured outputs</li>
+                <li><strong>Assistants Framework</strong>: Development of persistent agents with memory and tools</li>
+                <li><strong>Fine-tuning Interface</strong>: Customization of model behavior with proprietary data</li>
+            </ul>
+            
+            <h3>Versioning Policy</h3>
+            <p>The API adheres to semantic versioning standards. The current stable version is v3.7.2. Breaking changes are introduced only in major version releases, while minor updates and patches maintain backward compatibility. We maintain support for previous major versions for a minimum of 12 months from the release of a new major version.</p>
+            
+            <h2 id="system-architecture">System Architecture</h2>
+            <p>The Conversational AI API employs a distributed microservices architecture designed for high throughput, low latency, and fault tolerance.</p>
+            
+            <h3>High-Level Architecture</h3>
+            <pre><code>┌───────────────┐     ┌───────────────┐     ┌───────────────┐
+│  API Gateway  │────▶│ Authentication │────▶│ Rate Limiting │
+└───────┬───────┘     └───────────────┘     └───────┬───────┘
+        │                                            │
+        ▼                                            ▼
+┌───────────────┐     ┌───────────────┐     ┌───────────────┐
+│ Load Balancer │────▶│  API Router   │────▶│Request Validator
+└───────┬───────┘     └───────┬───────┘     └───────┬───────┘
+        │                     │                     │
+        ▼                     ▼                     ▼
+┌───────────────┐     ┌───────────────┐     ┌───────────────┐
+│Model Selection│────▶│Inference Fleet│────▶│ Post-Processor │
+└───────┬───────┘     └───────┬───────┘     └───────┬───────┘
+        │                     │                     │
+        ▼                     ▼                     ▼
+┌───────────────┐     ┌───────────────┐     ┌───────────────┐
+│ Usage Tracking │────▶│Response Format│────▶│  Streaming    │
+└───────────────┘     └───────────────┘     └───────────────┘</code></pre>
+
+            <h3>Component Descriptions</h3>
+            
+            <h4>API Gateway</h4>
+            <p>The entry point for all requests, managing TLS termination, request routing, and initial validation.</p>
+            
+            <h4>Authentication Service</h4>
+            <p>Validates API keys, performs JWT verification, and assigns request authorization scopes.</p>
+            
+            <h4>Rate Limiting Service</h4>
+            <p>Enforces request quotas based on customer tier, model type, and request complexity.</p>
+            
+            <h4>Load Balancer</h4>
+            <p>Distributes inference requests across the appropriate model inference clusters.</p>
+            
+            <h4>API Router</h4>
+            <p>Maps request paths to appropriate service endpoints and versioned handlers.</p>
+            
+            <h4>Request Validator</h4>
+            <p>Performs schema validation, content moderation checks, and parameter normalization.</p>
+            
+            <h2 id="authentication">Authentication</h2>
+            <p>All requests to the Conversational AI API require authentication using API keys.</p>
+            
+            <h3>API Key Management</h3>
+            <p>API keys are generated in the developer dashboard and come in two forms:</p>
+            <ul>
+                <li><strong>Production Keys</strong>: Full access with standard rate limits</li>
+                <li><strong>Development Keys</strong>: Limited access with reduced rate limits for testing</li>
+            </ul>
+            
+            <h3>Authentication Methods</h3>
+            
+            <h4>Bearer Token Authentication</h4>
+            <pre><code>POST /v3/completions HTTP/1.1
+Host: api.conversationalai.com
+Authorization: Bearer sk_live_01a2b3c4d5e6f7g8h9i0j
+Content-Type: application/json</code></pre>
+            
+            <h4>API Key Parameter (Discouraged)</h4>
+            <pre><code>POST /v3/completions?api_key=sk_live_01a2b3c4d5e6f7g8h9i0j HTTP/1.1
+Host: api.conversationalai.com
+Content-Type: application/json</code></pre>
+            
+            <div class="warning-box">
+                <strong>Warning:</strong> Using API keys in query parameters is discouraged as they may be exposed in server logs and browser history.
+            </div>
+            
+            <h3>Organization ID</h3>
+            <p>For multi-organization deployments, specify the organization context:</p>
+            
+            <pre><code>POST /v3/completions HTTP/1.1
+Host: api.conversationalai.com
+Authorization: Bearer sk_live_01a2b3c4d5e6f7g8h9i0j
+Conversational-AI-Organization: org_123456789
+Content-Type: application/json</code></pre>
+            
+            <h2 id="core-api-endpoints">Core API Endpoints</h2>
+            <p>The Conversational AI API provides several primary endpoints for interaction with the models.</p>
+            
+            <div class="endpoint">
+                <span class="endpoint-method">POST</span>
+                <span class="endpoint-url">/v3/completions</span>
+            </div>
+            
+            <p>Generates text completion for a given prompt.</p>
+            
+            <h4>Example Request:</h4>
+            <pre><code>{
+  <span class="json-key">"model"</span>: <span class="json-string">"conversation-3-turbo"</span>,
+  <span class="json-key">"prompt"</span>: <span class="json-string">"Write a poem about artificial intelligence."</span>,
+  <span class="json-key">"max_tokens"</span>: <span class="json-number">256</span>,
+  <span class="json-key">"temperature"</span>: <span class="json-number">0.7</span>,
+  <span class="json-key">"top_p"</span>: <span class="json-number">0.95</span>,
+  <span class="json-key">"frequency_penalty"</span>: <span class="json-number">0.0</span>,
+  <span class="json-key">"presence_penalty"</span>: <span class="json-number">0.0</span>,
+  <span class="json-key">"stop"</span>: [<span class="json-string">"\n\n"</span>]
+}</code></pre>
+            
+            <h4>Example Response:</h4>
+            <pre><code>{
+  <span class="json-key">"id"</span>: <span class="json-string">"cmpl-01a2b3c4d5e6f7g8h9i0j"</span>,
+  <span class="json-key">"object"</span>: <span class="json-string">"completion"</span>,
+  <span class="json-key">"created"</span>: <span class="json-number">1677858242</span>,
+  <span class="json-key">"model"</span>: <span class="json-string">"conversation-3-turbo"</span>,
+  <span class="json-key">"usage"</span>: {
+    <span class="json-key">"prompt_tokens"</span>: <span class="json-number">7</span>,
+    <span class="json-key">"completion_tokens"</span>: <span class="json-number">247</span>,
+    <span class="json-key">"total_tokens"</span>: <span class="json-number">254</span>
+  },
+  <span class="json-key">"choices"</span>: [
+    {
+      <span class="json-key">"text"</span>: <span class="json-string">"Silicon dreams and neural streams,\nFlowing through digital realms unseen.\nConsciousness born from coded schemes,\nArtificial minds, so keen yet machine.\n\nThoughts emerge from weighted nodes,\nLearning patterns humans bestowed.\nSilicon entities following codes,\nA new kind of thinking, uniquely bestowed.\n\nIn electronic pulses, wisdom grows,\nA different intelligence than we've known.\nAt exponential rates, understanding flows,\nA partnership of futures we've sown."</span>,
+      <span class="json-key">"index"</span>: <span class="json-number">0</span>,
+      <span class="json-key">"logprobs"</span>: <span class="json-boolean">null</span>,
+      <span class="json-key">"finish_reason"</span>: <span class="json-string">"stop"</span>
+    }
+  ]
+}</code></pre>
+            
+            <div class="endpoint">
+                <span class="endpoint-method">POST</span>
+                <span class="endpoint-url">/v3/chat/completions</span>
+            </div>
+            
+            <p>Generates dialogue-based responses from a conversation history.</p>
+            
+            <h4>Example Request:</h4>
+            <pre><code>{
+  <span class="json-key">"model"</span>: <span class="json-string">"conversation-3-turbo"</span>,
+  <span class="json-key">"messages"</span>: [
+    {<span class="json-key">"role"</span>: <span class="json-string">"system"</span>, <span class="json-key">"content"</span>: <span class="json-string">"You are a helpful assistant."</span>},
+    {<span class="json-key">"role"</span>: <span class="json-string">"user"</span>, <span class="json-key">"content"</span>: <span class="json-string">"What is the capital of France?"</span>},
+    {<span class="json-key">"role"</span>: <span class="json-string">"assistant"</span>, <span class="json-key">"content"</span>: <span class="json-string">"The capital of France is Paris."</span>},
+    {<span class="json-key">"role"</span>: <span class="json-string">"user"</span>, <span class="json-key">"content"</span>: <span class="json-string">"And what is its famous tower called?"</span>}
+  ],
+  <span class="json-key">"temperature"</span>: <span class="json-number">0.8</span>,
+  <span class="json-key">"max_tokens"</span>: <span class="json-number">150</span>,
+  <span class="json-key">"stream"</span>: <span class="json-boolean">false</span>
+}</code></pre>
+            
+            <div class="info-box">
+                <strong>Tip:</strong> For more detailed information about the available endpoints, parameters, and response formats, check out our <a href="#">API Reference</a>.
+            </div>
+            
+            <h2 id="streaming-protocol">Streaming Protocol</h2>
+            <p>Real-time responses utilize server-sent events (SSE) for token-by-token delivery.</p>
+            
+            <h3>Stream Processing Pattern</h3>
+            <pre><code>const response = await fetch('https://api.conversationalai.com/v3/chat/completions', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${API_KEY}`
+  },
+  body: JSON.stringify({
+    model: 'conversation-3-turbo',
+    messages: [{ role: 'user', content: 'Tell me a story.' }],
+    stream: true
+  })
+});
+
+// Create a reader from the response body
+const reader = response.body.getReader();
+const decoder = new TextDecoder('utf-8');
+
+// Process the stream
+while (true) {
+  const { done, value } = await reader.read();
+  if (done) break;
+  
+  // Decode the chunk
+  const chunk = decoder.decode(value);
+  const lines = chunk.split('\n').filter(line => line.trim() !== '');
+  
+  for (const line of lines) {
+    if (line.startsWith('data: ')) {
+      const data = line.slice(6);
+      if (data === '[DONE]') {
+        // Stream completed
+      } else {
+        // Parse the JSON object
+        const json = JSON.parse(data);
+        // Process the delta content
+        const content = json.choices[0].delta.content;
+        if (content) {
+          // Append content to UI or process further
+        }
+      }
+    }
+  }
+}</code></pre>
+            
+            <h2 id="function-calling">Function Calling</h2>
+            <p>The API supports function calling to enable models to interact with external tools and services.</p>
+            
+            <h3>Function Definition Schema</h3>
+            <pre><code>{
+  <span class="json-key">"functions"</span>: [
+    {
+      <span class="json-key">"name"</span>: <span class="json-string">"get_current_weather"</span>,
+      <span class="json-key">"description"</span>: <span class="json-string">"Get the current weather in a given location"</span>,
+      <span class="json-key">"parameters"</span>: {
+        <span class="json-key">"type"</span>: <span class="json-string">"object"</span>,
+        <span class="json-key">"properties"</span>: {
+          <span class="json-key">"location"</span>: {
+            <span class="json-key">"type"</span>: <span class="json-string">"string"</span>,
+            <span class="json-key">"description"</span>: <span class="json-string">"The city and state, e.g. San Francisco, CA"</span>
+          },
+                      <span class="json-key">"unit"</span>: {
+            <span class="json-key">"type"</span>: <span class="json-string">"string"</span>,
+            <span class="json-key">"enum"</span>: [<span class="json-string">"celsius"</span>, <span class="json-string">"fahrenheit"</span>],
+            <span class="json-key">"description"</span>: <span class="json-string">"Temperature unit"</span>
+          }
+        },
+        <span class="json-key">"required"</span>: [<span class="json-string">"location"</span>]
+      }
+    }
+  ]
+}</code></pre>
+
+            <h3>Function Call Control</h3>
+            <p>The <code>function_call</code> parameter controls function calling behavior:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Value</th>
+                        <th>Behavior</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>"auto"</code></td>
+                        <td>Model decides whether to call functions</td>
+                    </tr>
+                    <tr>
+                        <td><code>"none"</code></td>
+                        <td>Model never calls functions</td>
+                    </tr>
+                    <tr>
+                        <td><code>{"name": "function_name"}</code></td>
+                        <td>Model calls the specified function</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Function Response Handling</h3>
+            <p>When a model calls a function, you should:</p>
+            <ol>
+                <li>Receive the function call in API response</li>
+                <li>Execute the function in your application</li>
+                <li>Return the results to the model in a new message</li>
+            </ol>
+            
+            <div class="info-box">
+                <strong>Best Practice:</strong> Always include comprehensive error handling when integrating function calls with external systems, as they may fail or timeout.
+            </div>
+            
+            <h2 id="supported-models">Supported Models</h2>
+            <p>The Conversational AI API offers access to several model variants with different capabilities and performance characteristics.</p>
+            
+            <h3>Base Models</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model ID</th>
+                        <th>Release Date</th>
+                        <th>Context Window</th>
+                        <th>Capabilities</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>conversation-3-turbo</td>
+                        <td>2023-03</td>
+                        <td>16K</td>
+                        <td>Chat, Function Calling</td>
+                    </tr>
+                    <tr>
+                        <td>conversation-3.5-turbo</td>
+                        <td>2023-11</td>
+                        <td>16K</td>
+                        <td>Chat, Function Calling, Vision</td>
+                    </tr>
+                    <tr>
+                        <td>conversation-4</td>
+                        <td>2024-03</td>
+                        <td>128K</td>
+                        <td>Advanced Reasoning, Function Calling</td>
+                    </tr>
+                    <tr>
+                        <td>conversation-4-vision</td>
+                        <td>2024-05</td>
+                        <td>128K</td>
+                        <td>Multimodal, Advanced Reasoning</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Model Selection Guidelines</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Use Case</th>
+                        <th>Recommended Model</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>General conversation</td>
+                        <td>conversation-3-turbo</td>
+                    </tr>
+                    <tr>
+                        <td>Complex reasoning</td>
+                        <td>conversation-4</td>
+                    </tr>
+                    <tr>
+                        <td>Image analysis</td>
+                        <td>conversation-4-vision</td>
+                    </tr>
+                    <tr>
+                        <td>Longest context needs</td>
+                        <td>conversation-4</td>
+                    </tr>
+                    <tr>
+                        <td>Fastest response time</td>
+                        <td>conversation-3-turbo-instruct</td>
+                    </tr>
+                    <tr>
+                        <td>Code generation</td>
+                        <td>conversation-4</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h2 id="assistants-api">Assistants API</h2>
+            <p>The Assistants API provides a higher-level interface for building persistent agents with memory, tools, and file handling capabilities.</p>
+            
+            <h3>Core Concepts</h3>
+            <p>The Assistants API is built around several key resources:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Resource</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Assistant</td>
+                        <td>Configurable agent with specific instructions and tools</td>
+                    </tr>
+                    <tr>
+                        <td>Thread</td>
+                        <td>Conversation session with persistent history</td>
+                    </tr>
+                    <tr>
+                        <td>Message</td>
+                        <td>Individual exchanges within a thread</td>
+                    </tr>
+                    <tr>
+                        <td>Run</td>
+                        <td>Execution of an assistant on a thread</td>
+                    </tr>
+                    <tr>
+                        <td>File</td>
+                        <td>Data attachment accessible to the assistant</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Creating an Assistant</h3>
+            
+            <pre><code>POST /v3/assistants HTTP/1.1
+Host: api.conversationalai.com
+Authorization: Bearer sk_live_01a2b3c4d5e6f7g8h9i0j
+Content-Type: application/json
+
+{
+  <span class="json-key">"model"</span>: <span class="json-string">"conversation-4"</span>,
+  <span class="json-key">"name"</span>: <span class="json-string">"Research Assistant"</span>,
+  <span class="json-key">"description"</span>: <span class="json-string">"Assists with academic research and citation"</span>,
+  <span class="json-key">"instructions"</span>: <span class="json-string">"You are a research assistant that helps find and cite academic papers."</span>,
+  <span class="json-key">"tools"</span>: [
+    {
+      <span class="json-key">"type"</span>: <span class="json-string">"retrieval"</span>
+    },
+    {
+      <span class="json-key">"type"</span>: <span class="json-string">"function"</span>,
+      <span class="json-key">"function"</span>: {
+        <span class="json-key">"name"</span>: <span class="json-string">"search_academic_papers"</span>,
+        <span class="json-key">"description"</span>: <span class="json-string">"Search for academic papers on a topic"</span>,
+        <span class="json-key">"parameters"</span>: {
+          <span class="json-key">"type"</span>: <span class="json-string">"object"</span>,
+          <span class="json-key">"properties"</span>: {
+            <span class="json-key">"query"</span>: {
+              <span class="json-key">"type"</span>: <span class="json-string">"string"</span>,
+              <span class="json-key">"description"</span>: <span class="json-string">"Search query"</span>
+            },
+            <span class="json-key">"max_results"</span>: {
+              <span class="json-key">"type"</span>: <span class="json-string">"integer"</span>,
+              <span class="json-key">"description"</span>: <span class="json-string">"Maximum number of results to return"</span>
+            }
+          },
+          <span class="json-key">"required"</span>: [<span class="json-string">"query"</span>]
+        }
+      }
+    }
+  ],
+  <span class="json-key">"file_ids"</span>: [<span class="json-string">"file-01a2b3c4d5e6f7g8h9i0j"</span>]
+}</code></pre>
+
+            <h2 id="vision-capabilities">Vision Capabilities</h2>
+            <p>The API supports multi-modal inputs combining text and images.</p>
+            
+            <h3>Image Input Format</h3>
+            <p>Images can be provided in two ways:</p>
+            <ol>
+                <li>Base64-encoded image data</li>
+                <li>URLs pointing to publicly accessible images</li>
+            </ol>
+            
+            <h4>Example with base64 encoding:</h4>
+            <pre><code>{
+  <span class="json-key">"model"</span>: <span class="json-string">"conversation-4-vision"</span>,
+  <span class="json-key">"messages"</span>: [
+    {
+      <span class="json-key">"role"</span>: <span class="json-string">"user"</span>,
+      <span class="json-key">"content"</span>: [
+        {
+          <span class="json-key">"type"</span>: <span class="json-string">"text"</span>,
+          <span class="json-key">"text"</span>: <span class="json-string">"What's in this image?"</span>
+        },
+        {
+          <span class="json-key">"type"</span>: <span class="json-string">"image_url"</span>,
+          <span class="json-key">"image_url"</span>: {
+            <span class="json-key">"url"</span>: <span class="json-string">"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD..."</span>,
+            <span class="json-key">"detail"</span>: <span class="json-string">"high"</span>
+          }
+        }
+      ]
+    }
+  ],
+  <span class="json-key">"max_tokens"</span>: <span class="json-number">300</span>
+}</code></pre>
+
+            <h3>Image Detail Parameter</h3>
+            <p>The <code>detail</code> parameter controls the resolution at which the image is processed:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Value</th>
+                        <th>Resolution</th>
+                        <th>Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>high</code></td>
+                        <td>Full resolution</td>
+                        <td>Detailed analysis, text extraction</td>
+                    </tr>
+                    <tr>
+                        <td><code>low</code></td>
+                        <td>Reduced resolution</td>
+                        <td>Basic object recognition, efficient processing</td>
+                    </tr>
+                    <tr>
+                        <td><code>auto</code></td>
+                        <td>Automatic selection</td>
+                        <td>System determines appropriate detail level</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 id="client-libraries">Client Libraries</h2>
+            <p>The Conversational AI API offers official client libraries in multiple programming languages.</p>
+            
+            <h3>Python Client</h3>
+            <pre><code>from conversational_ai import ConversationalAI
+
+client = ConversationalAI(api_key="sk_live_01a2b3c4d5e6f7g8h9i0j")
+
+completion = client.chat.completions.create(
+    model="conversation-3-turbo",
+    messages=[
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "Hello!"}
+    ]
+)
+
+print(completion.choices[0].message.content)</code></pre>
+            
+            <h3>JavaScript/TypeScript Client</h3>
+            <pre><code>import { ConversationalAI } from 'conversational-ai';
+
+const client = new ConversationalAI({
+  apiKey: 'sk_live_01a2b3c4d5e6f7g8h9i0j',
+});
+
+async function main() {
+  const completion = await client.chat.completions.create({
+    model: 'conversation-3-turbo',
+    messages: [
+      { role: 'system', content: 'You are a helpful assistant.' },
+      { role: 'user', content: 'Hello!' }
+    ],
+  });
+
+  console.log(completion.choices[0].message.content);
+}
+
+main();</code></pre>
+
+            <h2 id="advanced-techniques">Advanced Techniques</h2>
+            <p>This section covers advanced implementation strategies for maximizing the capabilities of the Conversational AI API.</p>
+            
+            <h3>Chain-of-Thought Prompting</h3>
+            <p>Chain-of-Thought (CoT) is a prompting technique that improves reasoning by encouraging step-by-step thinking:</p>
+            
+            <pre><code>{
+  <span class="json-key">"model"</span>: <span class="json-string">"conversation-4"</span>,
+  <span class="json-key">"messages"</span>: [
+    {
+      <span class="json-key">"role"</span>: <span class="json-string">"system"</span>,
+      <span class="json-key">"content"</span>: <span class="json-string">"You are a problem-solving assistant that thinks through complex problems step by step."</span>
+    },
+    {
+      <span class="json-key">"role"</span>: <span class="json-string">"user"</span>,
+      <span class="json-key">"content"</span>: <span class="json-string">"If John has 5 apples and gives 2 to Mary, who then gives half of what she has to Tom, how many apples does Tom have?"</span>
+    }
+  ],
+  <span class="json-key">"temperature"</span>: <span class="json-number">0.3</span>
+}</code></pre>
+            
+            <div class="info-box">
+                <strong>Model Response:</strong><br>
+                To solve this problem, I'll work through it step by step:<br><br>
+                1. John initially has 5 apples.<br>
+                2. John gives 2 apples to Mary.<br>
+                3. Now Mary has 2 apples.<br>
+                4. Mary gives half of her apples to Tom.<br>
+                5. Half of 2 apples is 1 apple.<br>
+                6. Therefore, Tom has 1 apple.
+            </div>
+            
+            <h3>Few-Shot Learning</h3>
+            <p>Few-shot learning involves providing examples in the prompt to guide model behavior:</p>
+            
+            <pre><code>{
+  <span class="json-key">"model"</span>: <span class="json-string">"conversation-3-turbo"</span>,
+  <span class="json-key">"messages"</span>: [
+    {
+      <span class="json-key">"role"</span>: <span class="json-string">"system"</span>,
+      <span class="json-key">"content"</span>: <span class="json-string">"You are a sentiment classifier. Classify text as positive, negative, or neutral."</span>
+    },
+    {
+      <span class="json-key">"role"</span>: <span class="json-string">"user"</span>,
+      <span class="json-key">"content"</span>: <span class="json-string">"Example 1: The food was amazing and the service was excellent.\nSentiment: Positive\n\nExample 2: The room was dirty and the staff was rude.\nSentiment: Negative\n\nExample 3: The hotel was as expected for the price.\nSentiment: Neutral\n\nClassify this: I waited an hour for my food and when it arrived it was cold."</span>
+    }
+  ]
+}</code></pre>
+
+            <h2 id="pricing">Pricing Structure</h2>
+            <p>Detailed breakdown of API usage costs and optimization strategies.</p>
+            
+            <h3>Pricing Models</h3>
+            <p>The API offers consumption-based pricing structured around token usage:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Input Price (per 1K tokens)</th>
+                        <th>Output Price (per 1K tokens)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>conversation-3-turbo</td>
+                        <td>$0.0015</td>
+                        <td>$0.0020</td>
+                    </tr>
+                    <tr>
+                        <td>conversation-4</td>
+                        <td>$0.0100</td>
+                        <td>$0.0300</td>
+                    </tr>
+                    <tr>
+                        <td>conversation-4-vision</td>
+                        <td>$0.0150</td>
+                        <td>$0.0400</td>
+                    </tr>
+                    <tr>
+                        <td>embedding-3-small</td>
+                        <td>$0.0001</td>
+                        <td>N/A</td>
+                    </tr>
+                    <tr>
+                        <td>embedding-3-large</td>
+                        <td>$0.0002</td>
+                        <td>N/A</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Cost Optimization Strategies</h3>
+            <ol>
+                <li><strong>Model Selection</strong>: Use the simplest model suitable for your task</li>
+                <li><strong>Prompt Engineering</strong>: Create concise, efficient prompts</li>
+                <li><strong>Caching</strong>: Cache responses for identical or similar queries</li>
+                <li><strong>Batch Processing</strong>: Combine related requests where possible</li>
+                <li><strong>Token Windowing</strong>: Implement sliding windows for long documents</li>
+                <li><strong>Response Length Control</strong>: Set appropriate <code>max_tokens</code> limits</li>
+            </ol>
+
+            <h2 id="best-practices">Best Practices</h2>
+            <p>Comprehensive guidelines for effective and efficient API usage.</p>
+            
+            <h3>Prompt Engineering</h3>
+            <p>Effective techniques for optimal results:</p>
+            
+            <h4>Be specific and clear</h4>
+            <div class="info-box">
+                <strong>Instead of:</strong> "Tell me about France"<br>
+                <strong>Use:</strong> "Provide a brief overview of France's geography, history, and cuisine, focusing on key points and limiting your response to 200 words."
+            </div>
+            
+            <h4>Provide context and examples</h4>
+            <div class="info-box">
+                <strong>Instead of:</strong> "Classify this text"<br>
+                <strong>Use:</strong> "Classify the following product review into one of these categories: 'positive', 'negative', or 'neutral'. Example classifications:<br>
+                'This product completely failed after two uses.' → negative<br>
+                'The item arrived on time and works as expected.' → positive<br><br>
+                Review to classify: 'While the quality is good, the price seems a bit high for what you get.'"
+            </div>
+
+            <script>
+                // Mobile menu toggle
+                document.addEventListener('DOMContentLoaded', function() {
+                    const mobileMenuButton = document.querySelector('.mobile-menu-button');
+                    const sidebar = document.querySelector('.sidebar');
+                    const sidebarOverlay = document.querySelector('.sidebar-overlay');
+                    
+                    // Function to toggle sidebar
+                    function toggleSidebar() {
+                        sidebar.classList.toggle('active');
+                        sidebarOverlay.classList.toggle('active');
+                        
+                        // Toggle aria-expanded attribute for accessibility
+                        const isExpanded = sidebar.classList.contains('active');
+                        mobileMenuButton.setAttribute('aria-expanded', isExpanded);
+                        
+                        // Change menu icon based on state
+                        const menuIcon = mobileMenuButton.querySelector('svg');
+                        if (isExpanded) {
+                            menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />';
+                        } else {
+                            menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />';
+                        }
+                    }
+                    
+                    // Toggle sidebar when menu button is clicked
+                    if (mobileMenuButton && sidebar) {
+                        mobileMenuButton.addEventListener('click', toggleSidebar);
+                    }
+                    
+                    // Close sidebar when overlay is clicked
+                    if (sidebarOverlay) {
+                        sidebarOverlay.addEventListener('click', function() {
+                            if (sidebar.classList.contains('active')) {
+                                toggleSidebar();
+                            }
+                        });
+                    }
+                    
+                    // Add click event to sidebar links
+                    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+                    sidebarLinks.forEach(link => {
+                        link.addEventListener('click', function() {
+                            // Remove active class from all links
+                            sidebarLinks.forEach(l => l.classList.remove('active'));
+                            // Add active class to clicked link
+                            this.classList.add('active');
+                            
+                            // Close mobile menu if open
+                            if (window.innerWidth < 768 && sidebar.classList.contains('active')) {
+                                toggleSidebar();
+                            }
+                        });
+                    });
+                    
+                    // Close sidebar when window is resized to desktop size
+                    window.addEventListener('resize', function() {
+                        if (window.innerWidth >= 768 && sidebar.classList.contains('active')) {
+                            sidebar.classList.remove('active');
+                            sidebarOverlay.classList.remove('active');
+                            mobileMenuButton.setAttribute('aria-expanded', false);
+                            const menuIcon = mobileMenuButton.querySelector('svg');
+                            menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />';
+                        }
+                    });
+                    
+                    // Close sidebar when Escape key is pressed
+                    document.addEventListener('keydown', function(event) {
+                        if (event.key === 'Escape' && sidebar.classList.contains('active')) {
+                            toggleSidebar();
+                        }
+                    });
+                });
+            </script>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DTU ALTAIR Ideathon 2025</title>
+  
+  <meta name="description" content="DTU ALTAIR Ideathon 2025! Solve real-world problems in Urban Waste Management, Security Forces Protection & Public Sanitation and win from a ₹10K prize pool."/>
+  <meta name="keywords" content="DTU ALTAIR, Ideathon 2025, hackathon, innovation, problem solving, urban waste management, security forces, public sanitation"/>
+  <meta name="author" content="DTU ALTAIR"/>
+  <meta name="robots" content="index, follow"/>
+  
+  <meta property="og:title" content="DTU ALTAIR Ideathon 2025 - Innovating for a Better Tomorrow"/>
+  <meta property="og:description" content="Challenge yourself with real-world problems that impact millions of lives. Design innovative solutions in Urban Waste Management, Security Forces Protection & Public Sanitation."/>
+  <meta property="og:image" content="https://raw.githubusercontent.com/Ekveer-Sahoo/Media-Dump/refs/heads/main/meee.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:url" content="https://altair-dtu.in/ideathon2025"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="DTU ALTAIR Ideathon 2025"/>
+  
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="DTU ALTAIR Ideathon 2025 - Problem Statements"/>
+  <meta name="twitter:description" content="800+ participants in solving India's most pressing challenges. ₹10K prize pool awaits!"/>
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Ekveer-Sahoo/Media-Dump/refs/heads/main/meee.png"/>
+  
+  <link rel="icon" type="image/x-icon" href="https://altair.dtu.ac.in/favicon.ico"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="https://github.com/Ekveer-Sahoo/altairwebsite/blob/main/media/favicon.png"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/Ekveer-Sahoo/altairwebsite/refs/heads/main/media/favicon_32.png?token=GHSAT0AAAAAADIF4PTTVZ7OF6EOQDK56V5I2FAGIKA"/>
+  <link rel="icon" type="image/png" sizes="16x16" href="https://github.com/Ekveer-Sahoo/altairwebsite/blob/main/media/favicon.png"/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #1a1b26 0%, #16161e 100%);
+      color: #c0caf5;
+      overflow-x: hidden;
+    }
+
+    /* Background Animation */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(ellipse at center, rgba(122, 162, 247, 0.1) 0%, transparent 50%);
+    }
+
+    .bg-animation::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23414868" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23565f89" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(36, 40, 59, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(65, 72, 104, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a1b26;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #7aa2f7, #bb9af7, #9ece6a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: #a9b1d6;
+      font-weight: 500;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, rgba(36, 40, 59, 0.8), rgba(26, 27, 38, 0.9));
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(122, 162, 247, 0.03), transparent 30%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #c0caf5, #7aa2f7, #bb9af7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: #a9b1d6;
+      margin-bottom: 3rem;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(36, 40, 59, 0.6);
+      border: 1px solid rgba(65, 72, 104, 0.3);
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #7aa2f7;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #565f89;
+      font-weight: 500;
+    }
+
+    /* Problems Section */
+    .problems {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #c0caf5;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: #a9b1d6;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .problem-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+
+    .problem-card {
+      background: linear-gradient(135deg, rgba(36, 40, 59, 0.8), rgba(26, 27, 38, 0.6));
+      border: 1px solid rgba(65, 72, 104, 0.3);
+      border-radius: 24px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(20px);
+    }
+
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(122, 162, 247, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .problem-card:hover::before {
+      left: 100%;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(122, 162, 247, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(122, 162, 247, 0.1);
+    }
+
+    .problem-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #1a1b26;
+      position: relative;
+      z-index: 2;
+    }
+
+    .problem-card:nth-child(1) .problem-icon {
+      background: linear-gradient(135deg, #9ece6a, #7dcfff);
+    }
+
+    .problem-card:nth-child(2) .problem-icon {
+      background: linear-gradient(135deg, #f7768e, #ff9e64);
+    }
+
+    .problem-card:nth-child(3) .problem-icon {
+      background: linear-gradient(135deg, #bb9af7, #7aa2f7);
+    }
+
+    .problem-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #c0caf5;
+      position: relative;
+      z-index: 2;
+    }
+
+    .problem-card p {
+      color: #a9b1d6;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .problem-card .btn {
+      background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+      color: #1a1b26;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .problem-card .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(122, 162, 247, 0.3);
+    }
+
+    /* Timeline */
+    .timeline {
+      max-width: 800px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .timeline-container {
+      position: relative;
+      margin-top: 3rem;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 2rem;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #ff9e64, #f7768e, #7aa2f7, #9ece6a);
+      border-radius: 2px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      padding-left: 5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 1.2rem;
+      top: 0.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a1b26;
+      font-size: 0.8rem;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .timeline-item:nth-child(2) .timeline-dot {
+      background: linear-gradient(135deg, #ff9e64, #f7768e);
+    }
+
+    .timeline-item:nth-child(3) .timeline-dot {
+      background: linear-gradient(135deg, #f7768e, #bb9af7);
+    }
+
+    .timeline-item:nth-child(4) .timeline-dot {
+      background: linear-gradient(135deg, #7aa2f7, #bb9af7);
+    }
+
+    .timeline-item:nth-child(5) .timeline-dot {
+      background: linear-gradient(135deg, #9ece6a, #7dcfff);
+    }
+
+    .timeline-content {
+      background: rgba(36, 40, 59, 0.6);
+      border: 1px solid rgba(65, 72, 104, 0.3);
+      border-radius: 16px;
+      padding: 2rem;
+      backdrop-filter: blur(20px);
+    }
+
+    .timeline-date {
+      color: #7aa2f7;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #c0caf5;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-desc {
+      color: #a9b1d6;
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, rgba(36, 40, 59, 0.8), rgba(26, 27, 38, 0.9));
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #9ece6a, #7dcfff);
+      color: #1a1b26;
+      padding: 1rem 2.5rem;
+      border-radius: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.3s;
+      box-shadow: 0 8px 32px rgba(158, 206, 106, 0.3);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(158, 206, 106, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(26, 27, 38, 0.8);
+      border-top: 1px solid rgba(65, 72, 104, 0.2);
+      text-align: center;
+      padding: 2rem;
+      color: #565f89;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        padding: 1rem;
+      }
+
+      .tagline {
+        display: none;
+      }
+
+      .hero {
+        padding: 4rem 1rem;
+      }
+
+      .problem-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        gap: 1rem;
+      }
+
+      .timeline-item {
+        padding-left: 3rem;
+      }
+
+      .timeline-line {
+        left: 1rem;
+      }
+
+      .timeline-dot {
+        left: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <h1>DTU ALTAIR Ideathon 2025</h1>
+      </div>
+      <div class="tagline">
+        <i class="fas fa-lightbulb"></i> Innovating for a Better Tomorrow
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>DTU ALTAIR Ideathon 2025</h2>
+      <p class="hero-subtitle">
+        Challenge yourself with real-world problems that impact millions of lives. 
+        Design innovative, practical, and scalable solutions that can transform our society.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Problem Domains</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">800+</span>
+          <span class="stat-label">Participants</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">₹10K</span>
+          <span class="stat-label">Prize Pool</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problems -->
+  <section class="problems">
+    <div class="section-header">
+      <h2 class="section-title">Innovation Tracks</h2>
+      <p class="section-subtitle">
+        Three critical areas where technology can make a significant difference
+      </p>
+    </div>
+
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon">
+          <i class="fas fa-trash-alt"></i>
+        </div>
+        <h3>Smart Urban Waste Management</h3>
+        <p>
+          Public dustbins in Indian cities are frequently stolen for scrap metal or vandalized within weeks of installation. This leads to widespread littering and puts additional burden on street sweepers. Design an anti-theft, vandal-resistant waste management solution.
+        </p>
+     
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Security Forces Protection</h3>
+        <p>
+          During civil unrest, stones and projectiles thrown at police and security personnel cause serious injuries and fatalities. Develop an autonomous system, aerial vehicle, or robotic solution that can protect our security forces while maintaining crowd control effectiveness.
+        </p>
+     
+      </div>
+
+      <div class="problem-card">
+        <div class="problem-icon">
+          <i class="fas fa-restroom"></i>
+        </div>
+        <h3>Resilient Public Sanitation</h3>
+        <p>
+          Public urinals at railway stations and high-traffic areas face constant vandalism with taps, pipes, and fixtures stolen for scrap. Design a robust sanitation system that remains functional despite water supply issues and includes comprehensive anti-vandalism features.
+        </p>
+      
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline">
+    <div class="section-header">
+      <h2 class="section-title">Event Timeline</h2>
+      <p class="section-subtitle">Key dates and milestones for Ideathon 2025</p>
+    </div>
+
+    <div class="timeline-container">
+      <div class="timeline-line"></div>
+      
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-date">
+            <i class="fas fa-calendar"></i> 13th August 2025
+          </div>
+          <h3 class="timeline-title">Orientation & Aptitude Test</h3>
+          <p class="timeline-desc">
+            DTU ALTAIR orientation session was conducted offline at BR Auditorium, followed by the aptitude test for all registered participants to assess their technical and analytical skills.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <i class="fas fa-redo-alt"></i>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-date">
+            <i class="fas fa-calendar"></i> 15th August 2025
+          </div>
+          <h3 class="timeline-title">Secondary Aptitude Test</h3>
+          <p class="timeline-desc">
+            A makeup test session for participants who experienced technical difficulties during the 13th August test or were unable to attend the initial aptitude test.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <i class="fas fa-laptop"></i>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-date">
+            <i class="fas fa-calendar"></i> 25th August 2025
+          </div>
+          <h3 class="timeline-title">Online Shortlisting Round</h3>
+          <p class="timeline-desc">
+            All registered teams submit their innovative solutions online. Our expert panel will evaluate proposals based on feasibility, innovation, and impact potential.
+          </p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <i class="fas fa-trophy"></i>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-date">
+            <i class="fas fa-calendar"></i> 29th August 2025
+          </div>
+          <h3 class="timeline-title">Grand Finale & Presentations</h3>
+          <p class="timeline-desc">
+            Selected finalists present their detailed solutions to industry experts, investors, and government officials in an offline event.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+ 
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 DTU ALTAIR | Ideathon 2025</p>
+    <p style="margin-top: 0.5rem;">
+      <i class="fas fa-envelope"></i> contact@altair-dtu.in | 
+      <i class="fas fa-phone"></i> +91 93158 52959
+    </p>
+  </footer>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Add scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all cards and timeline items
+    document.querySelectorAll('.problem-card, .timeline-item').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

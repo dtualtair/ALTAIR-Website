@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="267" height="29.5" viewBox="0 0 1512 161.001" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Group">
+    <path id="Rectangle" d="M0 0L28 0L28 132.982L131.817 132.982L131 0L159 0L159 132.982L159 160.985L28 161L0 161L0 0Z" fill="#000" fill-rule="evenodd" transform="translate(384 0)" />
+    <path id="Rectangle" d="M65.0003 0.000250353L94.0001 0.000250353L159 0L159 27.9983L94.0001 27.9984L94.0001 161L65.0003 161L65.0003 27.9984L0 28.0003L0 0.000250353L65.0003 0.000250353Z" fill="#000" fill-rule="evenodd" transform="translate(947 0)" />
+    <path id="Rectangle" d="M131 4.67891e-05L159 4.67891e-05L159 161L131 161L0 161L0 63.9995L27.9768 63.9995L27.9768 133L131 133.21L131 27.9995L0.000244141 27.9995L0 0L131 4.67891e-05Z" fill="#000" fill-rule="evenodd" transform="translate(0 0)" />
+    <path id="Rectangle" d="M0 0L159 0L159 28L94.5 28L93 161L65 161L64.656 28L0 28L0 0Z" fill="#000" fill-rule="evenodd" transform="translate(192 0)" />
+    <path id="Rectangle" d="M64.0002 0L97.0004 0L159 161L131 161L79 161L79 133.162L119.038 133.162L79 32L30.5 161L0 161L64.0002 0Z" fill="#000" fill-rule="evenodd" transform="translate(629 0)" />
+    <path id="Rectangle" d="M64.0001 0L97.0004 0L159 161L131 161L79 161L79 133.162L119.038 133.162L79 32L30.5 161L0 161L64.0001 0Z" fill="#000" fill-rule="evenodd" transform="translate(1099 0)" />
+    <path id="Rectangle" d="M0 0L28 0L28 131.129L159 133L159 161L28 161L0 161L0 0Z" fill="#000" fill-rule="evenodd" transform="translate(821 0)" />
+    <rect id="Rectangle" width="29" height="161" fill="#000" fill-rule="evenodd" transform="translate(1293 0)" />
+    <path id="Rectangle" d="M0 9.16423e-07L28 9.16423e-07L159 0L159 28.0056L28 28L28 71.8245L130.998 71.8245L131.124 28.0044L159 28.0056L159 71.8245L159 101L93.0061 100.496L132.031 136.275L159 161L119.122 161L53 100L28 100L28 161L0 161L0 9.16423e-07Z" fill="#000" fill-rule="evenodd" transform="translate(1353 0)" />
+  </g>
+</svg>
